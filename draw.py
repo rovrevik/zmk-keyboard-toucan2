@@ -39,7 +39,7 @@ LAYER_RENAME = {
     "Function": "Globe",
     "BasG": "Linux Base (BasG GASC)",
     "CsrG": "Linux Cursor (CsrG GASC)",
-    "NumG": "Linux Number Pad (CsrG GASC)",
+    "NumG": "Linux Number Pad (NumG GASC)",
     "SymG": "Linux Symbol Pad (SymG GASC)",
 }
 
