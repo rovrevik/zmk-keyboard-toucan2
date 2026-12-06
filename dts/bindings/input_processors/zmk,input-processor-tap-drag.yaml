@@ -1,0 +1,19 @@
+description: |
+  A quick second tap is a double click. Holding that second touch, or
+  moving it past a small threshold, holds the left button. Lifting that
+  finger keeps the hold. The next finger down and up releases it. A single
+  tap is sent if no second touch arrives in time.
+
+compatible: "zmk,input-processor-tap-drag"
+
+include: ip_zero_param.yaml
+
+properties:
+  double-tap-ms:
+    type: int
+    default: 200
+    description: |
+      How long to wait after a tap for a second touch. A quick second tap
+      in this window is a double click. Holding it, or moving it past a
+      small threshold, holds the left button. The next finger down and up
+      releases it. Otherwise the first tap is sent as a click after the wait.

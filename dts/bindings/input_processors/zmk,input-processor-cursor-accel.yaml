@@ -1,0 +1,41 @@
+description: |
+  Scale trackpad X/Y by how large each report is. A small delta uses the
+  slow gain, a medium delta the middle gain, and a large delta the fast gain.
+
+compatible: "zmk,input-processor-cursor-accel"
+
+include: ip_zero_param.yaml
+
+properties:
+  slow-max:
+    type: int
+    default: 4
+    description: Largest absolute count that still uses the slow gain.
+  mid-max:
+    type: int
+    default: 16
+    description: Largest absolute count that still uses the medium gain.
+  slow-mul:
+    type: int
+    default: 2
+    description: Slow-band multiplier.
+  slow-div:
+    type: int
+    default: 1
+    description: Slow-band divisor.
+  mid-mul:
+    type: int
+    default: 1
+    description: Medium-band multiplier.
+  mid-div:
+    type: int
+    default: 1
+    description: Medium-band divisor.
+  fast-mul:
+    type: int
+    default: 3
+    description: Fast-band multiplier.
+  fast-div:
+    type: int
+    default: 1
+    description: Fast-band divisor.

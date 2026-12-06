@@ -105,6 +105,34 @@
             track-remainders;
         };
 
+        zip_tap_drag: zip_tap_drag {
+            compatible = "zmk,input-processor-tap-drag";
+            #input-processor-cells = <0>;
+            double-tap-ms = <200>;
+        };
+
+        // dts/bindings/input_processors/zmk,input-processor-cursor-accel.yaml.
+        zip_cursor_accel: zip_cursor_accel {
+            compatible = "zmk,input-processor-cursor-accel";
+            #input-processor-cells = <0>;
+            // Keeps the leftover after the division and adds it to the next report on that same axis.
+            // With a divisor of 1 it does nothing. It matters if you set a divisor above 1.
+            // https://zmk.dev/docs/keymaps/input-processors/scaler
+            track-remainders;
+            slow-max = <20>; // largest report that counts as slow default: 4
+            mid-max = <48>; // largest report that count as medium default: 16
+            // 20/8 = 2.5x. Binding default is 2/1.
+            slow-mul = <20>;
+            slow-div = <8>;
+            // 24/8 = 3x. Above the slow gain, so a faster report does not shrink.
+            // Binding default is 1/1, which dips when slow-max is 20.
+            mid-mul = <24>;
+            mid-div = <8>;
+            // 36/8 = 4.5x. Binding default is 3/1.
+            fast-mul = <36>;
+            fast-div = <8>;
+        };
+
         is_touching_processor:is_touching_processor {
             compatible = "zmk,input-processor-behaviors";
             #input-processor-cells = <0>;
@@ -140,7 +168,7 @@
         compatible = "zmk,input-listener";
         status = "disabled";
         device = <&trackpad_split>;
-        input-processors = <&zip_xy_scaler 100 100>, <&zip_scroll_scaler 1 20>, <&zip_zoom_mapper>, <&is_touching_processor>, <&swipe_button_mapper>;
+        input-processors = <&zip_cursor_accel>, <&zip_scroll_scaler 1 80>, <&zip_zoom_mapper>, <&zip_tap_drag>, <&is_touching_processor>, <&swipe_button_mapper>;
         scroller {
             layers = <2 3 6 7>;
             input-processors = <

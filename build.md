@@ -55,3 +55,7 @@ The compose build runs [draw.py](draw.py) before the firmware build and writes `
   - [Azoteq TPS43](https://www.azoteq.com/product/i2c-trackpad-modules/)
   - [ZMK Pointing Devices](https://v0-3-branch.zmk.dev/docs/features/pointing)
   - [zmk-input-zoom](https://github.com/beekeeb/zmk-input-zoom)
+
+Settings: Pointer Control: Trackpad Options
+Use trackpad for dragging
+Dragging style: With Drag Lock
