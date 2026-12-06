@@ -64,22 +64,29 @@
 
         filter-settings=<0x0B>;
 
-        // Minimum time a finger must stay down before press-and-hold fires. Unused while press-and-hold is off.
-        // https://www.azoteq.com/images/stories/pdf/iqs5xx-b000_trackpad_datasheet.pdf
-        // https://github.com/beekeeb/zmk_driver_azoteq/blob/master/dts/bindings/input/azoteq,tps43-common.yaml
-        // Minimum time for a press-and-hold gesture in milliseconds.
-        // default: 300ms
-        hold-time = <500>;
-
         zoom; // pinch to zoom gesture
         scroll; // two finger scroll gesture
         two-finger-tap;
         single-tap;
 
+        // Maximum finger movement that still counts as a tap.
+        // https://www.azoteq.com/images/stories/pdf/iqs5xx-b000_trackpad_datasheet.pdf
+        // https://github.com/beekeeb/zmk_driver_azoteq/blob/master/dts/bindings/input/azoteq,tps43-common.yaml
+        // Maximum distance for a tap gesture in pixels.
+        // default: 25px
+        tap-distance = <30>;
+
         // Enable press and hold gesture. Off so the chip does not hold the left button.
         // https://github.com/beekeeb/zmk_driver_azoteq/blob/master/dts/bindings/input/azoteq,tps43-common.yaml
         // default: off
         press-and-hold;
+
+        // Minimum time a finger must stay down before press-and-hold fires. Unused while press-and-hold is off.
+        // https://www.azoteq.com/images/stories/pdf/iqs5xx-b000_trackpad_datasheet.pdf
+        // https://github.com/beekeeb/zmk_driver_azoteq/blob/master/dts/bindings/input/azoteq,tps43-common.yaml
+        // Minimum time for a press-and-hold gesture in milliseconds.
+        // default: 300ms
+        hold-time = <275>;
 
         //swipes;
         // tracks swipes as INPUT_BTN_NORTH/SOUTH/EAST/WEST
