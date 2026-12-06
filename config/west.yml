@@ -12,9 +12,9 @@ manifest:
       url-base: https://github.com/t-ogura
   projects:
     - name: zmk
-      remote: zmkfirmware
+      url: https://github.com/rovrevik/zmk-v0.3-input-split
+      revision: v0.3-input-split-queue
       import: app/west.yml
-      revision: v0.3
     - name: zmk-rgbled-widget
       remote: caksoylar
       revision: v0.3
